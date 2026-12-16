@@ -23,9 +23,17 @@ const headers = {
     'Content-Type': 'application/json'
 };
 
-// TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
-
-// * Code for Route 1 goes here
+// ROUTE 1 - Homepage: list every book in a table.
+app.get('/', async (req, res) => {
+    const params = { properties: 'name,author,genre', limit: 100 };
+    try {
+        const resp = await axios.get(BOOKS_URL, { headers, params });
+        res.render('homepage', { title: 'Books | Integrating With HubSpot I Practicum', books: resp.data.results });
+    } catch (error) {
+        console.error(error.response?.data?.message || error.message);
+        res.status(500).send('Could not load the books from HubSpot.');
+    }
+});
 
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 

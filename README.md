@@ -4,7 +4,14 @@ This repository is for the Integrating With HubSpot I: Foundations course. This 
 
 To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/l/objects/${custom-obj-number}/views/all/list
+**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/52468256/objects/2-75000941/views/all/list
+
+## Running this project
+1. Run `npm install`.
+2. Set the `PRIVATE_APP_ACCESS` environment variable to your own token. It is never stored in this repository.
+3. Run `node index.js` and open http://localhost:3000.
+
+The custom object is **Books**, with the properties Name, Author and Genre. The homepage lists every book, and "Add to this table" opens a form that creates a new one.
 
 ___
 ## Tips:
